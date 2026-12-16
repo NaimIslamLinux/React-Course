@@ -7,16 +7,20 @@
     <div class="js-container"></div>
     <div class="js-c-container"></div>
     <div class="js-f-container"></div>
+    <div class="js-h-container"></div>
+    <div class="js-i-container"></div>
+    <div class="js-j-container"></div>
 
 
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js">
+    </script>
 
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
       const productCost = (1*10)+(2*8);
       const shippingCost = 5;
-      console.log(productCost)
 
       const div = (
         <div>
@@ -43,14 +47,40 @@
           </div>
       );
 
+      const hDiv = (
+          <p>Today is {dayjs().format('MMMM D')}</p>
+      );
+
+      const iDiv = (
+        <p>Current time: {dayjs().format('HH:mm:ss')}</p>
+      );
+
+      
+
+      const jContainer = document.querySelector('.js-j-container');
+      const root = ReactDOM.createRoot(jContainer);
+      setInterval(() => {
+        const jDiv = (
+        <p>Current time: {dayjs().format('HH:mm:ss')}</p>
+      );
+        root.render(jDiv)
+        console.log('1')
+      },1000);
+
       const container = document.querySelector('.js-container');
       const cContainer = document.querySelector('.js-c-container');
-      const fContainer = document.querySelector('.js-f-container')
+      const fContainer = document.querySelector('.js-f-container');
+      const hContainer = document.querySelector('.js-h-container');
+      const iContainer = document.querySelector('.js-i-container');
+      
 
       ReactDOM.createRoot(fContainer).render(fDiv);
       ReactDOM.createRoot(cContainer).render(cDiv);
       ReactDOM.createRoot(container).render(div);
-
+      ReactDOM.createRoot(hContainer).render(hDiv);
+      ReactDOM.createRoot(iContainer).render(iDiv);
+      
+      console.log(dayjs().format('MMMM D'));
 
     </script>
   </body>
