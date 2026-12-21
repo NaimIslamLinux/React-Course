@@ -38,19 +38,10 @@
                 <>
                     <p>{name}</p>
                     {
-						discountPrice && (
-                        <del><p>Price: ${price}</p></del>
-                        )
+						discountPrice ? <del><p>Price: ${price}</p></del> : <p>Price: ${price}</p>
 					}
                     {
-                        !discountPrice && (
-                            <p>Price: ${price}</p>
-                        )
-                    }
-                    {
-                        discountPrice && (
-                        <p>Discount Price: ${discountPrice}</p>
-                        )
+                        discountPrice ? <p>Discount Price: ${discountPrice}</p> : null
                     }
                     <button>Add to cart</button>
                 </>
