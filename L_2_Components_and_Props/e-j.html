@@ -20,22 +20,29 @@
                         name="Cotton socks" 
                         price="10.90"
                         discountPrice="5.45"
+                        imageSrc="product-images/cotton-socks.png"
                     />
                     <ProductDetails
                         name="Tennis balls" 
                         price="6.00"
+                        imageSrc="product-images/tennis-balls.png"
                     />
                     <ProductDetails
                         name="Plain T-Shirt" 
-                        price="7.99" 
+                        price="7.99"
+                        imageSrc="product-images/plain-t-shirt.png"
                     />
                 </>
             );
         };
-        function ProductDetails({ name, price, discountPrice }) {
+        function ProductDetails({ name, price, discountPrice, imageSrc }) {
             // const { name, price } = props;
             return (
-                <>
+                <div>
+                    <img 
+                    src={imageSrc}
+                    width="200px"
+                    />
                     <p>{name}</p>
                     {
 						discountPrice ? <del><p>Price: ${price}</p></del> : <p>Price: ${price}</p>
@@ -44,7 +51,7 @@
                         discountPrice ? <p>Discount Price: ${discountPrice}</p> : null
                     }
                     <button>Add to cart</button>
-                </>
+                </div>
             );
         };
 
