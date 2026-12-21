@@ -37,13 +37,22 @@
             return (
                 <>
                     <p>{name}</p>
-                    {discountPrice && (
+                    {
+						discountPrice && (
                         <del><p>Price: ${price}</p></del>
-                    )}
-                    {discountPrice && (
+                        )
+					}
+                    {
+                        !discountPrice && (
+                            <p>Price: ${price}</p>
+                        )
+                    }
+                    {
+                        discountPrice && (
                         <p>Discount Price: ${discountPrice}</p>
-                    )}
-                    <button>Add to cart</button>      
+                        )
+                    }
+                    <button>Add to cart</button>
                 </>
             );
         };
